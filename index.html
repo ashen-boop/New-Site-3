@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Artistic Unity</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; color: #1e293b; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+header { background: #0f172a; padding: 15px 0; position: sticky; top: 0; z-index: 999; }
+.nav { display: flex; align-items: center; justify-content: space-between; }
+.logo { font-size: 1.6rem; font-weight: 800; color: #fff; text-decoration: none; }
+.logo span { color: #38bdf8; }
+.menu { display: flex; gap: 25px; list-style: none; }
+.menu a { color: #cbd5e1; text-decoration: none; font-weight: 500; cursor: pointer; }
+.menu a.active, .menu a:hover { color: #38bdf8; }
+.btn-primary { background: #2563eb; color: #fff; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; }
+.menu-toggle { display: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+.page { display: none; }
+.page.active { display: block; }
+.hero { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; text-align: center; padding: 120px 20px; }
+.hero h1 { font-size: 3rem; margin-bottom: 15px; }
+.hero p { font-size: 1.1rem; margin-bottom: 25px; }
+.page-header { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; text-align: center; padding: 80px 20px; }
+.page-header h1 { font-size: 2.5rem; }
+.section { padding: 80px 0; }
+h2 { text-align: center; font-size: 2.2rem; margin-bottom: 15px; }
+.filter-section { background: #fff; padding: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.05); text-align: center; position: sticky; top: 70px; z-index: 99; }
+.filter-btn { border: 1px solid #cbd5e1; background: #fff; padding: 10px 20px; margin: 5px; border-radius: 30px; cursor: pointer; font-weight: 600; }
+.filter-btn.active, .filter-btn:hover { background: #2563eb; color: #fff; border-color: #2563eb; }
+.sub-filters { display: none; margin-top: 15px; }
+.sub-filters.show { display: block; }
+.sub-btn { border: 1px solid #93c5fd; background: #eff6ff; color: #1d4ed8; padding: 8px 16px; margin: 4px; border-radius: 20px; cursor: pointer; font-size: 0.9rem; }
+.sub-btn.active, .sub-btn:hover { background: #2563eb; color: #fff; }
+.filter-toggle { 
+  display: none; /* Hidden by default */
+  background: #2563eb; 
+  color: #fff; 
+  border: none; 
+  padding: 10px 16px; 
+  border-radius: 8px; 
+  font-weight: 600; 
+  margin: 10px auto 15px;
+  cursor: pointer;
+}
+.filter-content { display: block; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+.product-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: 0.3s; }
+.product-card:hover { transform: translateY(-6px); }
+.product-img img { width: 100%; height: 240px; object-fit: cover; }
+.product-info { padding: 20px; }
+.product-info h3 { font-size: 1.2rem; margin-bottom: 8px; color: #0f172a; }
+.product-info p { font-size: 0.9rem; color: #64748b; margin-bottom: 15px; }
+.product-footer { display: flex; justify-content: space-between; align-items: center; }
+.tag { background: #e0f2fe; color: #0284c7; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+.btn-view { background: #2563eb; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+.contact-box { background: #fff; padding: 40px; border-radius: 12px; max-width: 600px; margin: 0 auto; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+.contact-box input, .contact-box textarea { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; }
+footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 25px 0; }
+@media(max-width: 768px){
+  .menu { display: none; flex-direction: column; position: absolute; top: 65px; left: 0; width: 100%; background: #0f172a; padding: 20px; }
+  .menu.show { display: flex; }
+  .menu-toggle { display: block; }
+  .hero h1{font-size:2rem;}
+  .filter-section{top:65px;}
+  .filter-toggle { display: inline-block; } /* Only show on mobile */
+  .filter-content.hide { display: none; }
+}
+@media(min-width: 769px){
+  .filter-toggle { display: none !important; } /* Force hide on desktop */
+  .filter-content { display: block !important; } /* Always show on desktop */
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo" onclick="showPage('home')">The Artistic<span> Unity</span></a>
+    <ul class="menu">
+      <li><a onclick="showPage('home')" class="nav-link active">Home</a></li>
+      <li><a onclick="showPage('about')" class="nav-link">About</a></li>
+      <li><a onclick="showPage('products')" class="nav-link">Products</a></li>
+      <li><a onclick="showPage('contact')" class="nav-link">Contact</a></li>
+    </ul>
+    <a onclick="showPage('contact')" class="btn-primary">Get Quote</a>
+    <i class="fa fa-bars menu-toggle"></i>
+  </div>
+</header>
+
+<!-- HOME PAGE -->
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="container">
+      <h1>We Build Digital Products That Sell</h1>
+      <p>Websites, Apps, Marketing & Design for businesses in Sri Lanka & worldwide</p>
+      <a onclick="showPage('products')" class="btn-primary">View All Products</a>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <h2>Why Choose The Artistic Unity</h2>
+      <p style="text-align:center; color:#64748b; max-width:700px; margin:0 auto;">Fast delivery, modern design, and lifetime support. From a landing page to full marketing campaigns - we deliver results.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ABOUT PAGE -->
+<section id="about" class="page">
+  <div class="page-header"><div class="container"><h1>About Us</h1></div></div>
+  <section class="section"><div class="container">
+    <h2 style="text-align:center;">We are The Artistic Unity</h2>
+    <p style="margin-top:15px; line-height:1.8; color:#475569; text-align:center; max-width:800px; margin:15px auto 0;">We are a digital agency based in Colombo, Sri Lanka. We specialize in building websites, mobile apps, running marketing campaigns, and creating stunning designs that help businesses grow online.</p>
+  </div></section>
+</section>
+
+<!-- PRODUCTS PAGE -->
+<section id="products" class="page">
+  <div class="page-header"><div class="container"><h1>Our Products</h1><p>24 Digital Solutions to grow your business</p></div></div>
+  
+  <section class="filter-section">
+    <div class="container">
+      <!-- Main Filters Always Visible -->
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="website">Website</button>
+      <button class="filter-btn" data-filter="app">Mobile Apps</button>
+      <button class="filter-btn" data-filter="marketing">Digital Marketing</button>
+      <button class="filter-btn" data-filter="design">Graphic Design</button>
+
+      <!-- Sub Filters + Toggle Button -->
+      <div class="filter-content" id="filterContent">
+        <button class="filter-toggle" id="filterToggle" style="display:none;">
+          <i class="fa fa-eye-slash"></i> Hide Sub Filters
+        </button>
+
+        <div class="sub-filters" id="website-sub">
+          <button class="sub-btn active" data-subfilter="all">All Websites</button>
+          <button class="sub-btn" data-subfilter="landing">Landing Page</button>
+          <button class="sub-btn" data-subfilter="brochure">Brochure Site</button>
+          <button class="sub-btn" data-subfilter="blog">Blog</button>
+          <button class="sub-btn" data-subfilter="ecommerce">E-Commerce Site</button>
+        </div>
+        <div class="sub-filters" id="app-sub">
+          <button class="sub-btn active" data-subfilter="all">All Apps</button>
+          <button class="sub-btn" data-subfilter="ecommerce-app">E-Commerce App</button>
+          <button class="sub-btn" data-subfilter="booking-app">Booking App</button>
+          <button class="sub-btn" data-subfilter="business-app">Business App</button>
+        </div>
+        <div class="sub-filters" id="marketing-sub">
+          <button class="sub-btn active" data-subfilter="all">All Marketing</button>
+          <button class="sub-btn" data-subfilter="seo">SEO</button>
+          <button class="sub-btn" data-subfilter="social-ads">Social Media Ads</button>
+          <button class="sub-btn" data-subfilter="google-ads">Google Ads</button>
+        </div>
+        <div class="sub-filters" id="design-sub">
+          <button class="sub-btn active" data-subfilter="all">All Design</button>
+          <button class="sub-btn" data-subfilter="logo">Logo Design</button>
+          <button class="sub-btn" data-subfilter="social-posts">Social Media Posts</button>
+          <button class="sub-btn" data-subfilter="brand-kit">Brand Kit</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section"><div class="container"><div class="product-grid">
+    <!-- 12 WEBSITES -->
+    <div class="product-card" data-category="website" data-subcategory="landing"><div class="product-img"><img src="https://via.placeholder.com/500x350/dc2626/ffffff?text=Lead+Gen+Landing" alt=""></div><div class="product-info"><h3>Lead Generation Landing Page</h3><p>Form + WhatsApp CTA + Analytics. For services and agencies.</p><div class="product-footer"><span class="tag">Landing Page</span><a href="#" class="btn-view">View Details</a></div></div></div>
+    <div class="product-card" data-category="website" data-subcategory="landing"><div class="product-img"><img src="https://via.placeholder.com/500x350/ef4444/ffffff?text=Event+Landing" alt=""></div><div class="product-info"><h3>Event / Webinar Landing Page</h3><p>Countdown, speakers, registration form with email automation.</p><div class="product-footer"><span class="tag">Landing Page</span><a href="#" class="btn-view">View Details</a></div></div></div>
+    <div class="product-card" data-category="website" data-subcategory="landing"><div class="product-img"><img src="https://via.placeholder.com/500x350/b91c1c/ffffff?text=Product+Landing" alt=""></div><div class="product-info"><h3>Product Sales Landing Page</h3><p>For 1 product. Features, testimonials, payment link, FAQ.</p><div class="product-footer"><span class="tag">Landing Page</span><a href="#" class="btn-view">View Details</a></div></div></div>
+    <div class="product-card" data-category="website" data-subcategory="brochure"><div class="product-img"><img src="https://via.placeholder.com/500x350/2563eb/ffffff?text=Corporate+Brochure" alt=""></div><div class="product-info"><h3>5-Page Corporate Brochure Site</h3><p>Home, About, Services, Products, Contact. SEO ready.</p><div class="product-footer"><span class="tag">Brochure Site</span><a href="#" class="btn-view">View Details</a></div></div></div>
+    <div class="product-card" data-category="website" data-subcategory="brochure"><div class="product-img"><img src="https://via.placeholder.com/500x350/1e40af/ffffff?text=Portfolio+Site" alt=""></div><div class="product-info"><h3>Portfolio / Agency Website</h3><p>Gallery, client testimonials, service pricing section.</p><div class="product-footer"><span class="tag">Brochure Site</span><a href="#" class="btn-view">View Details</a></div></div></div>
+    <div class="product-card" data-category="website" data-subcategory="brochure"><div class="product-img"><img src="https://via.placeholder.com/500x350/1d4ed8/ffffff?text=Restaurant+Site" alt=""></div><div class="product-info"><h3>Restaurant Brochure Site</h3><p>Menu, gallery, location map, reservation form.</p><div class="product-footer"><span class="tag">Brochure Site</span><a href="#" class="btn-view">View Details</a></div></div></div>
+    <div class="product-card" data-category="website" data-subcategory="blog"><div class="product-img"><img src="https://via.placeholder.com/500x350/7c3aed/ffffff?text=SEO+Blog" alt=""></div><div class="product-info"><h3>SEO Blog Website</h3><p>WordPress blog with categories, search, newsletter.</p><div class="product-footer"><span class="tag">Blog</span><a href="#" class="btn-view">View Details</a></div></div></div>
+    <div class="product-card" data-category="website" data-subcategory="blog"><div class="product-img"><img src="https://via.placeholder.com/500x350/8b5cf6/ffffff?text=News+Portal" alt=""></div><div class="product-info"><h3>News / Magazine Portal</h3><p>Multi-author blog with featured posts and ad spaces.</p><div class="product-footer"><span class="tag">Blog</span><a href="#" class="btn-view">View Details</a></div></div></div>
+    <div class="product-card" data-category="website" data-subcategory="blog"><div class="product-img"><img src="https://via.placeholder.com/500x350/6d28d9/ffffff?text=Personal+Blog" alt=""></div><div class="product-info"><h3>Personal / Niche Blog</h3><p>Clean design for writers. Easy publishing + social share.</p><div class="product-footer"><span class="tag">Blog</span><a href="#" class="btn-view">View Details</a></div></div></div>
+    <div class="product-card" data-category="website" data-subcategory="ecommerce"><div class="product-img"><img src="https://via.placeholder.com/500x350/16a34a/ffffff?text=Full+Ecommerce" alt=""></div><div class="product-info"><h3>Full E-Commerce Website</h3><p>Catalog, cart, payment gateway, order management.</p><div class="product-footer"><span class="tag">E-Commerce</span><a href="#" class="btn-view">View Details</a></div></div></div>
+    <div class="product-card" data-category="website" data-subcategory="ecommerce"><div class="product-img"><img src="https://via.placeholder.com/500x350/15803d/ffffff?text=Shopify+Store" alt=""></div><div class="product-info"><h3>Shopify / WooCommerce Store</h3><p>Ready-to-sell store with 20 products and shipping setup.</p><div class="product-footer"><span class="tag">E-Commerce</span><a href="#" class="btn-view">View Details</a></div></div></div>
+    <div class="product-card" data-category="website" data-subcategory="ecommerce"><div class="product-img"><img src="https://via.placeholder.com/500x350/166534/ffffff?text=Single+Product+Store" alt=""></div><div class="product-info"><h3>Single Product E-Commerce Store</h3><p>1 product store with upsells and COD payment option.</p><div class="product-footer"><span class="tag">E-Commerce</span><a href="#" class="btn-view">View Details</a></div></div></div>
+
+    <!-- 6 APPS -->
+    <div class="product-card" data-category="app" data-subcategory="ecommerce-app"><div class="product-img"><img src="https://via.placeholder.com/500x350/ea580c/ffffff?text=Shop+App" alt=""></div><div class="product-info"><h3>Online Shopping App</h3><p>Android + iOS app with cart, payment, order tracking.</p><div class="product-footer"><span class="tag">E-Commerce App</span><a href="#" class="btn-view">View Details</a></div></div></div>
+    <div class="product-card" data-category="app" data-subcategory="ecommerce-app"><div class="product-img"><img src="https://via.placeholder.com/500x350/f97316/ffffff?text=Grocery+App" alt=""></div><div class="product-info"><h3>Grocery Delivery App</h3><p>Product catalog, location tracking, COD + online payment.</p><div class="product-footer"><span class="tag">E-Commerce App</span><a href="#" class="btn-view">View Details</a></div></div></div>
+    <div class="product-card" data-category="app" data-subcategory="booking-app"><div class="product-img"><img src="https://via.placeholder.com/500x350/0ea5e9/ffffff?text=Salon+App" alt=""></div><div class="product-info"><h3>Salon / Spa Booking App</h3><p>Service calendar, staff management, reminders and payments.</p><div class="product-footer"><span class="tag">Booking App</span><a href="#" class="btn-view">View Details</a></div></div></div>
+    <div class="product-card" data-category="app" data-subcategory="booking-app"><div class="product-img"><img src="https://via.placeholder.com/500x350/0284c7/ffffff?text=Clinic+App" alt=""></div><div class="product-info"><h3>Clinic / Doctor Appointment App</h3><p>Patient records, slot booking, video consultation.</p><div class="product-footer"><span class="tag">Booking App</span><a href="#" class="btn-view">View Details</a></div></div></div>
+    <div class="product-card" data-category="app" data-subcategory="business-app"><div class="product-img"><img src="https://via.placeholder.com/500x350/10b981/ffffff?text=CRM+App" alt=""></div><div class="product-info"><h3>CRM / Sales App</h3><p>Lead management, follow-ups, reports and team dashboard.</p><div class="product-footer"><span class="tag">Business App</span><a href="#" class="btn-view">View Details</a></div></div></div>
+    <div class="product-card" data-category="app" data-subcategory="business-app"><div class="product-img"><img src="https://via.placeholder.com/500x350/059669/ffffff?text=Inventory+App" alt=""></div><div class="product-info"><h3>Inventory Management App</h3><p>Stock tracking, barcode scanner, invoice and supplier module.</p><div class="product-footer"><span class="tag">Business App</span><a href="#" class="btn-view">View Details</a></div></div></div>
+
+    <!-- 3 DIGITAL MARKETING -->
+    <div class="product-card" data-category="marketing" data-subcategory="seo"><div class="product-img"><img src="https://via.placeholder.com/500x350/4f46e5/ffffff?text=SEO+Package" alt=""></div><div class="product-info"><h3>SEO Growth Package</h3><p>Keyword research, on-page SEO, 10 blog posts/month. Rank on Google.</p><div class="product-footer"><span class="tag">SEO</span><a href="#" class="btn-view">View Details</a></div></div></div>
+    <div class="product-card" data-category="marketing" data-subcategory="social-ads"><div class="product-img"><img src="https://via.placeholder.com/500x350/6366f1/ffffff?text=Social+Ads" alt=""></div><div class="product-info"><h3>Social Media Ads Management</h3><p>Facebook + Instagram ads. Creative, targeting, and reporting included.</p><div class="product-footer"><span class="tag">Social Media Ads</span><a href="#" class="btn-view">View Details</a></div></div></div>
+    <div class="product-card" data-category="marketing" data-subcategory="google-ads"><div class="product-img"><img src="https://via.placeholder.com/500x350/4338ca/ffffff?text=Google+Ads" alt=""></div><div class="product-info"><h3>Google Ads Campaign</h3><p>Search + Display ads. Lead generation and sales focused campaigns.</p><div class="product-footer"><span class="tag">Google Ads</span><a href="#" class="btn-view">View Details</a></div></div></div>
+
+    <!-- 3 GRAPHIC DESIGN -->
+    <div class="product-card" data-category="design" data-subcategory="logo"><div class="product-img"><img src="https://via.placeholder.com/500x350/ec4899/ffffff?text=Logo+Design" alt=""></div><div class="product-info"><h3>Professional Logo Design</h3><p>3 concepts, 3 revisions, AI + PNG + SVG files. 5 day delivery.</p><div class="product-footer"><span class="tag">Logo Design</span><a href="#" class="btn-view">View Details</a></div></div></div>
+    <div class="product-card" data-category="design" data-subcategory="social-posts"><div class="product-img"><img src="https://via.placeholder.com/500x350/be185d/ffffff?text=Social+Posts" alt=""></div><div class="product-info"><h3>Social Media Post Pack</h3><p>15 custom posts for Instagram/Facebook. Includes captions + hashtags.</p><div class="product-footer"><span class="tag">Social Posts</span><a href="#" class="btn-view">View Details</a></div></div></div>
+    <div class="product-card" data-category="design" data-subcategory="brand-kit"><div class="product-img"><img src="https://via.placeholder.com/500x350/9d174d/ffffff?text=Brand+Kit" alt=""></div><div class="product-info"><h3>Complete Brand Kit</h3><p>Logo, color palette, fonts, business card, letterhead, social templates.</p><div class="product-footer"><span class="tag">Brand Kit</span><a href="#" class="btn-view">View Details</a></div></div></div>
+    
+  </div></div></section>
+</section>
+
+<!-- CONTACT PAGE -->
+<section id="contact" class="page">
+  <div class="page-header"><div class="container"><h1>Contact Us</h1></div></div>
+  <section class="section"><div class="container">
+    <div class="contact-box">
+      <h3 style="margin-bottom:15px;">Get in Touch</h3>
+      <p style="margin-bottom:20px; color:#64748b;">Email: hello@theartisticunity.com <br> WhatsApp: +94 77 000 0000 <br> Location: Colombo, Sri Lanka</p>
+      <input type="text" placeholder="Your Name">
+      <input type="email" placeholder="Your Email">
+      <textarea rows="5" placeholder="Your Message"></textarea>
+      <button class="btn-primary" style="width:100%;">Send Message</button>
+    </div>
+  </div></section>
+</section>
+
+<footer><div class="container"><p>© 2026 The Artistic Unity. All Rights Reserved.</p></div></footer>
+
+<script>
+// PAGE SWITCHING
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.querySelector(`.nav-link[onclick="showPage('${pageId}')"]`).classList.add('active');
+  document.querySelector('.menu').classList.remove('show');
+  window.scrollTo(0,0);
+}
+
+// MOBILE MENU
+document.querySelector('.menu-toggle').addEventListener('click', () => {
+  document.querySelector('.menu').classList.toggle('show');
+});
+
+// PRODUCT FILTERS
+const filterBtns = document.querySelectorAll('.filter-btn');
+const subFilters = ['website-sub','app-sub','marketing-sub','design-sub'];
+const subBtns = document.querySelectorAll('.sub-btn');
+const productCards = document.querySelectorAll('.product-card');
+const filterToggle = document.getElementById('filterToggle');
+const filterContent = document.getElementById('filterContent');
+let currentMain = 'all';
+let currentSub = 'all';
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentMain = btn.dataset.filter;
+    
+    // Hide all sub filters first
+    subFilters.forEach(id => document.getElementById(id).classList.remove('show'));
+    filterContent.classList.remove('hide');
+    filterToggle.style.display = 'none';
+
+    // Show sub filters only if category has them
+    if(currentMain !== 'all') {
+      document.getElementById(currentMain + '-sub')?.classList.add('show');
+      // Only show toggle button on mobile
+      if(window.innerWidth <= 768){
+        filterToggle.style.display = 'inline-block';
+        filterToggle.innerHTML = '<i class="fa fa-eye-slash"></i> Hide Sub Filters';
+      }
+    }
+    
+    currentSub = 'all';
+    document.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector(`#${currentMain}-sub .sub-btn`)?.classList.add('active');
+    filterProducts();
+  });
+});
+
+// TOGGLE SUB FILTERS ON MOBILE ONLY
+filterToggle.addEventListener('click', () => {
+  filterContent.classList.toggle('hide');
+  if(filterContent.classList.contains('hide')){
+    filterToggle.innerHTML = '<i class="fa fa-eye"></i> Show Sub Filters';
+  } else {
+    filterToggle.innerHTML = '<i class="fa fa-eye-slash"></i> Hide Sub Filters';
+  }
+});
+
+subBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll(`#${btn.closest('.sub-filters').id} .sub-btn`).forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentSub = btn.dataset.subfilter;
+    filterProducts();
+  });
+});
+
+function filterProducts() {
+  productCards.forEach(card => {
+    const cat = card.dataset.category;
+    const sub = card.dataset.subcategory;
+    let show = false;
+    if(currentMain === 'all') show = true;
+    else if(currentMain === cat) {
+      if(currentSub === 'all') show = true;
+      else show = sub === currentSub;
+    }
+    card.style.display = show ? 'block' : 'none';
+  });
+}
+
+// Reset on resize
+window.addEventListener('resize', () => {
+  if(window.innerWidth > 768){
+    filterContent.classList.remove('hide');
+  }
+});
+</script>
+</body>
+</html>
